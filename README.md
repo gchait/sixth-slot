@@ -1,6 +1,6 @@
 # sixth-slot
 
-**Plan the best team for a Pokémon playthrough.** Pick your starter, and get
+Plan the best team for a Pokémon playthrough. Pick your starter, and get
 five teammates the game really offers, scored against every major battle of
 the story.
 
@@ -19,20 +19,20 @@ the story.
 
 ### What a team can hold
 
-- **Your starter**, always.
-- **Only what your version can get**: wild encounters, gifts, static
+- Your starter, always.
+- Only what your version can get: wild encounters, gifts, static
   encounters and in-game trades, each from the point in the story where it
   becomes reachable.
-- **No gambling, grinding or luck you cannot retry.**
+- No gambling, grinding or luck you cannot retry:
   - A Game Corner prize counts once the story's trainers have paid twice its
     price in coins.
   - A random evolution counts only when its base can be caught again.
   - What the game decides by Trainer ID is left out.
   - A Pokémon that depends on the season counts only where it is found in every
     season.
-- **One Pokémon per evolution family**, and one from each either-or gift, such
+- One Pokémon per evolution family, and one from each either-or gift, such
   as Hitmonlee or Hitmonchan.
-- **Fly and Surf**: a member can use each from when it works outside battle.
+- Fly and Surf: a member can use each from when it works outside battle.
   Other moves used outside battle, such as Cut, are not required.
 
 ### Settings
@@ -57,14 +57,14 @@ areas.
 The team faces every Gym Leader, the Elite Four and the story's final battles,
 with their real teams and moves.
 
-1. **One matchup per opponent.** Each member's matchup is how many more hits it
+1. One matchup per opponent. Each member's matchup is how many more hits it
    survives than it needs to win, adjusted for who moves first, using the
    game's own stat and damage formulas. A move counts by its average damage per
    turn after accuracy, number of strikes and turns spent charging or
    recharging.
-2. **The best member answers.** Each opponent counts the team's best matchup
+2. The best member answers. Each opponent counts the team's best matchup
    against it, and each battle counts equally.
-3. **Shared weaknesses cost a little**, for each member beyond two that is weak
+3. Shared weaknesses cost a little, for each member beyond two that is weak
    to the same type.
 
 A member counts only from the battle by which you can have it, in the form and
