@@ -175,6 +175,17 @@ export function spriteOf(game: GameData, species: string): string {
   );
 }
 
+/** Whether a variant is the one for a player's version and starter. */
+export function isMetBy(
+  variant: BattleVariant,
+  player: { version: string; starter: string },
+): boolean {
+  return (
+    (variant.version === undefined || variant.version === player.version) &&
+    (variant.starter === undefined || variant.starter === player.starter)
+  );
+}
+
 /**
  * The opponent a player meets in a battle: the variant for their version and
  * starter over the battle's own name and party. The build checks that every
@@ -184,11 +195,7 @@ export function met(
   battle: Battle,
   player: { version: string; starter: string },
 ): { name: string; party: Opponent[] } {
-  const variant = battle.variants?.find(
-    (v) =>
-      (v.version === undefined || v.version === player.version) &&
-      (v.starter === undefined || v.starter === player.starter),
-  );
+  const variant = battle.variants?.find((v) => isMetBy(v, player));
   return {
     name: (variant?.name ?? battle.name)!,
     party: (variant?.party ?? battle.party)!,

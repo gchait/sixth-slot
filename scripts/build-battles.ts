@@ -2,6 +2,7 @@
 // moves, and each battle's level: that of the strongest opponent so far.
 import type { GameFile } from "../data/schema.ts";
 import {
+  isMetBy,
   met,
   type Battle,
   type BattleVariant,
@@ -75,10 +76,8 @@ export function buildBattles(
     for (const version of versionIds) {
       for (const starter of starters) {
         const player = `${version} with ${starter}`;
-        const matching = variants.filter(
-          (v) =>
-            (v.version === undefined || v.version === version) &&
-            (v.starter === undefined || v.starter === starter),
+        const matching = variants.filter((v) =>
+          isMetBy(v, { version, starter }),
         );
         if (matching.length > 1)
           errors.push(`${battle.id}: several variants for ${player}`);
