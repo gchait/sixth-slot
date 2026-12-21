@@ -93,7 +93,8 @@ describe("search", () => {
       ),
     ),
   )(
-    "finds the same best teams as checking every team ($starter, unique types: $uniqueTypes, field moves: $carryFieldMoves)",
+    "finds the same best teams as checking every team ($starter, unique types: " +
+      "$uniqueTypes, field moves: $carryFieldMoves)",
     ({ starter: family, uniqueTypes, carryFieldMoves }) => {
       const all = buildCandidates(game, options({ starter: family, uniqueTypes }));
       const starter = all.find((c) => c.family === family)!;

@@ -7,7 +7,8 @@ import { search } from "./search.ts";
 
 describe.each(gameIds())("%s", (id) => {
   test.each([false, true])(
-    "finds ten teams for every version and starter, each with that starter (post-game battles: %s)",
+    "finds ten teams for every version and starter, each with that starter " +
+      "(post-game battles: %s)",
     async (includePostgame) => {
       const game = await loadGame(id);
       for (const version of game.versions) {

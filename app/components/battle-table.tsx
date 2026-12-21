@@ -37,7 +37,10 @@ export function BattleTable({
         return (
           <section
             key={battle.id}
-            className="grid grid-cols-1 gap-2 p-3 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4"
+            className={
+              "grid grid-cols-1 gap-2 p-3 " +
+              "sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4"
+            }
           >
             <header className="flex items-baseline justify-between gap-2 sm:block">
               <h3 className="font-semibold">{met(battle, options).name}</h3>

@@ -28,7 +28,12 @@ function ToggleGroupItem({
       data-slot="toggle-group-item"
       className={cn(
         "shrink-0 focus:z-10 focus-visible:z-10",
-        "inline-flex items-center justify-center gap-1 rounded-lg text-sm font-medium whitespace-nowrap transition-all outline-none hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-muted [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "inline-flex items-center justify-center gap-1 rounded-lg text-sm " +
+          "font-medium whitespace-nowrap transition-all outline-none " +
+          "hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] " +
+          "focus-visible:ring-ring/50 disabled:pointer-events-none " +
+          "disabled:opacity-50 data-[state=on]:bg-muted [&_svg]:pointer-events-none " +
+          "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         "border border-input bg-transparent hover:bg-muted",
         "h-8 min-w-8 px-2.5",
         className,

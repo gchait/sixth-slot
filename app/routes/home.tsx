@@ -15,7 +15,8 @@ export async function loader() {
 }
 
 const summary =
-  "The best team for a Pokémon playthrough. Pick your starter, and get five teammates the game really offers, balanced for every major battle of the story.";
+  "The best team for a Pokémon playthrough. Pick your starter, and get five " +
+  "teammates the game really offers, balanced for every major battle of the story.";
 
 export function meta() {
   return [
@@ -27,15 +28,21 @@ export function meta() {
 const steps = [
   {
     title: "Only what you can get",
-    text: "Each member comes from your version's real encounters, gifts and trades, counted from the point in the story you can reach them.",
+    text:
+      "Each member comes from your version's real encounters, gifts and trades, " +
+      "counted from the point in the story you can reach them.",
   },
   {
     title: "Scored against real battles",
-    text: "Every Gym Leader, the Elite Four and the story's final battles, using their actual teams and moves and your Pokémon's level-up moves and HMs.",
+    text:
+      "Every Gym Leader, the Elite Four and the story's final battles, using " +
+      "their actual teams and moves and your Pokémon's level-up moves and HMs.",
   },
   {
     title: "Your rules",
-    text: "No shared types by default. Pin a favorite, exclude what you dislike, allow legendaries or trade evolutions.",
+    text:
+      "No shared types by default. Pin a favorite, exclude what you dislike, " +
+      "allow legendaries or trade evolutions.",
   },
 ];
 
@@ -70,7 +77,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                           style={{
                             width: starter.width,
                             height: starter.height,
-                            margin: `${(56 - starter.height) / 2}px ${(48 - starter.width) / 2}px`,
+                            margin:
+                              `${(56 - starter.height) / 2}px ` +
+                              `${(48 - starter.width) / 2}px`,
                           }}
                           className="max-w-none [image-rendering:pixelated]"
                         />

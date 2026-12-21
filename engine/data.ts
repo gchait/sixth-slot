@@ -33,7 +33,9 @@ export interface Move {
   type: number;
   /** Base power of one strike; 0 for a move with fixed damage. */
   power: number;
-  /** Whether the move uses Attack and Defense rather than their special counterparts. */
+  /**
+   * Whether the move uses Attack and Defense rather than their special counterparts.
+   */
   physical: boolean;
   /** Damage that ignores stats: the user's level, or a number of HP. */
   fixed?: "level" | number;
@@ -70,7 +72,9 @@ export interface Evolution {
   requires: EvolutionRequirements;
 }
 
-/** Where and when a species can be obtained: a trade, or an encounter at some levels. */
+/**
+ * Where and when a species can be obtained: a trade, or an encounter at some levels.
+ */
 export type Source = {
   stage: number;
   location: string;

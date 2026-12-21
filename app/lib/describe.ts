@@ -40,7 +40,10 @@ export function mergePlaces(sources: PlacedSource[]): PlacedSource[] {
 export function describeSource(game: GameData, source: PlacedSource): string {
   const name = game.species[source.species].name;
   if ("gives" in source)
-    return `${name} · ${source.location} · trade your ${game.species[source.gives].name}`;
+    return (
+      `${name} · ${source.location} · trade your ` +
+      `${game.species[source.gives].name}`
+    );
   if ("givesAny" in source) return `${name} · ${source.location} · trade any Pokémon`;
   const [min, max] = source.levels;
   const levels = min === max ? `Lv ${min}` : `Lv ${min}–${max}`;

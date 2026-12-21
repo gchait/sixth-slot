@@ -128,7 +128,8 @@ export function search(game: GameData, options: Options, limit = 10): SearchResu
   );
   if (required.length > TEAM_SIZE) {
     throw new Error(
-      `${game.species[starters[0].id].name} and ${required.length - 1} pinned Pokémon do not fit in a team of ${TEAM_SIZE}`,
+      `${game.species[starters[0].id].name} and ${required.length - 1} pinned ` +
+        `Pokémon do not fit in a team of ${TEAM_SIZE}`,
     );
   }
 
@@ -229,7 +230,8 @@ export function search(game: GameData, options: Options, limit = 10): SearchResu
     if (!join(c, c.family, typeMask(c), groupMask(c))) {
       const others = members.map((m) => game.species[m.id].name).join(", ");
       throw new Error(
-        `${game.species[c.id].name} cannot join ${others}: same family, an either-or gift, or a shared type`,
+        `${game.species[c.id].name} cannot join ${others}: same family, an either-or ` +
+          "gift, or a shared type",
       );
     }
     extend(members.length - 1, values.get(c)!);
@@ -331,7 +333,10 @@ export function search(game: GameData, options: Options, limit = 10): SearchResu
 
 interface Answer {
   opponent: Opponent;
-  /** The member with the best matchup and the form it has by then, if any member has joined. */
+  /**
+   * The member with the best matchup and the form it has by then, if any member has
+   * joined.
+   */
   member: string | null;
   form: string | null;
   matchup: Matchup | null;

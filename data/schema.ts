@@ -19,7 +19,8 @@ const storyStage = z
 const placement = z
   .union([stage, z.literal("postgame"), z.literal("excluded")])
   .describe(
-    "A stage; postgame for post-game story areas; excluded for events and rare-day places.",
+    "A stage; postgame for post-game story areas; excluded for events and rare-day " +
+      "places.",
   );
 
 const locationPlacement = z.union([
@@ -27,7 +28,8 @@ const locationPlacement = z.union([
   z
     .record(identifier, placement)
     .describe(
-      "A placement for each version, for a place the versions reach at different times.",
+      "A placement for each version, for a place the versions reach at different " +
+        "times.",
     ),
 ]);
 
@@ -51,7 +53,8 @@ const spriteFolder = z
   .string()
   .regex(/^[a-z0-9-]+(\/[a-z0-9-]+)+$/)
   .describe(
-    "Folder under sprites/pokemon/versions/ in PokeAPI's sprite repository, with transparent backgrounds.",
+    "Folder under sprites/pokemon/versions/ in PokeAPI's sprite repository, with " +
+      "transparent backgrounds.",
   );
 
 const starters = z.array(identifier).min(1);
@@ -77,7 +80,8 @@ const battleVariant = z
     party: party.optional(),
   })
   .describe(
-    "What players of a version, or with a starter, meet instead: another opponent's name, another party, or both.",
+    "What players of a version, or with a starter, meet instead: another opponent's " +
+      "name, another party, or both.",
   );
 
 const battle = z.strictObject({
@@ -91,7 +95,8 @@ const battle = z.strictObject({
     .boolean()
     .default(false)
     .describe(
-      "A battle after the story, such as a rematch; scored only when the player asks. These come after every story battle.",
+      "A battle after the story, such as a rematch; scored only when the player " +
+        "asks. These come after every story battle.",
     ),
   party: party
     .optional()
@@ -100,7 +105,8 @@ const battle = z.strictObject({
     .array(battleVariant)
     .default([])
     .describe(
-      "Opponents that depend on the version or the player's starter, such as rivals. Each version and starter matches at most one.",
+      "Opponents that depend on the version or the player's starter, such as rivals. " +
+        "Each version and starter matches at most one.",
     ),
 });
 
@@ -125,13 +131,19 @@ export const gameSchema = z.strictObject({
   locations: z
     .record(locationKey, locationPlacement)
     .describe(
-      "When each PokeAPI location can first be reached, given the walkthrough's story so far; a place behind an event with a strong opponent, such as a villain's hideout, counts from where the walkthrough clears it. location/area narrows a key to an area and @method to an encounter method; the most specific key wins. Every location with encounters needs a key.",
+      "When each PokeAPI location can first be reached, given the walkthrough's " +
+        "story so far; a place behind an event with a strong opponent, such as a " +
+        "villain's hideout, counts from where the walkthrough clears it. " +
+        "location/area narrows a key to an area and @method to an encounter method; " +
+        "the most specific key wins. Every location with encounters needs a key.",
     ),
   wrongEncounters: z
     .record(locationKey, z.array(identifier).min(1))
     .default({})
     .describe(
-      "Species PokeAPI lists under a location key that the game does not have there, left out. Each must match an encounter, so an entry fails the build once PokeAPI is corrected.",
+      "Species PokeAPI lists under a location key that the game does not have there, " +
+        "left out. Each must match an encounter, so an entry fails the build once " +
+        "PokeAPI is corrected.",
     ),
   missingEncounters: z
     .record(
@@ -147,7 +159,9 @@ export const gameSchema = z.strictObject({
     )
     .default({})
     .describe(
-      "Encounters the game has that PokeAPI lacks, added to PokeAPI's in every version and staged like them. Each must be missing from PokeAPI, so an entry fails the build once PokeAPI is corrected.",
+      "Encounters the game has that PokeAPI lacks, added to PokeAPI's in every " +
+        "version and staged like them. Each must be missing from PokeAPI, so an " +
+        "entry fails the build once PokeAPI is corrected.",
     ),
   correctedBaseStats: z
     .record(
@@ -165,19 +179,24 @@ export const gameSchema = z.strictObject({
     )
     .default({})
     .describe(
-      "Base stats PokeAPI gives wrongly for this game, by species: the stats the game has. Each must differ from PokeAPI's, so an entry fails the build once PokeAPI is corrected.",
+      "Base stats PokeAPI gives wrongly for this game, by species: the stats the " +
+        "game has. Each must differ from PokeAPI's, so an entry fails the build " +
+        "once PokeAPI is corrected.",
     ),
   correctedMovePower: z
     .record(identifier, z.int().min(1))
     .default({})
     .describe(
-      "Move power PokeAPI gives wrongly for this game, by move: the power the game has. Each must differ from PokeAPI's, so an entry fails the build once PokeAPI is corrected.",
+      "Move power PokeAPI gives wrongly for this game, by move: the power the game " +
+        "has. Each must differ from PokeAPI's, so an entry fails the build once " +
+        "PokeAPI is corrected.",
     ),
   methods: z
     .record(identifier, storyStage)
     .default({})
     .describe(
-      "Encounter methods that need an item or Badge first; unlisted methods need nothing.",
+      "Encounter methods that need an item or Badge first; unlisted methods need " +
+        "nothing.",
     ),
   trades: z
     .record(
@@ -192,7 +211,8 @@ export const gameSchema = z.strictObject({
     )
     .default({})
     .describe(
-      "In-game trades needing a later stage than their location, or a clearer place name. What each trader wants comes from PokeAPI.",
+      "In-game trades needing a later stage than their location, or a clearer place " +
+        "name. What each trader wants comes from PokeAPI.",
     ),
   encounterConditions: z
     .record(
@@ -201,7 +221,13 @@ export const gameSchema = z.strictObject({
     )
     .default({})
     .describe(
-      "PokeAPI's encounter conditions, such as the time of day or a fossil. Every condition on a story encounter needs an entry; * matches any text. always counts an encounter only where it is found at the same place, the same way, under every value of its condition, such as in every season. A Game Corner prize (coins-N) is staged where the walkthrough's trainers have paid twice its price in coins at ₽20 each, and excluded if the story pays less.",
+      "PokeAPI's encounter conditions, such as the time of day or a fossil. Every " +
+        "condition on a story encounter needs an entry; * matches any text. always " +
+        "counts an encounter only where it is found at the same place, the same " +
+        "way, under every value of its condition, such as in every season. A Game " +
+        "Corner prize (coins-N) is staged where the walkthrough's trainers have " +
+        "paid twice its price in coins at ₽20 each, and excluded if the story pays " +
+        "less.",
     ),
   items: z
     .record(identifier, storyStage)
@@ -211,24 +237,30 @@ export const gameSchema = z.strictObject({
     .record(identifier, storyStage)
     .default({})
     .describe(
-      "HMs that attack, by when they are obtained; HMs can be taught to any number of Pokémon.",
+      "HMs that attack, by when they are obtained; HMs can be taught to any number " +
+        "of Pokémon.",
     ),
   fieldMoves: z
     .record(identifier, stage)
     .default({})
     .describe(
-      "Moves used outside battle that the team must carry, by the stage from which they work outside battle. Teams keep a member that can use each from then on.",
+      "Moves used outside battle that the team must carry, by the stage from which " +
+        "they work outside battle. Teams keep a member that can use each from then " +
+        "on.",
     ),
   moveRelearner: storyStage
     .optional()
     .describe(
-      "When the Move Reminder can first reteach level-up moves, paid with items found without grinding; left out if the game has none or its price needs grinding.",
+      "When the Move Reminder can first reteach level-up moves, paid with items " +
+        "found without grinding; left out if the game has none or its price needs " +
+        "grinding.",
     ),
   evolutionConditions: z
     .strictObject({ beauty: storyStage.optional() })
     .default({})
     .describe(
-      "Evolution conditions other than level, items or trades, by when they can be met.",
+      "Evolution conditions other than level, items or trades, by when they can be " +
+        "met.",
     ),
   battles: z
     .array(battle)

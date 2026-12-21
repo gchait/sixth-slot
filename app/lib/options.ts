@@ -20,7 +20,10 @@ const switchKeys = Object.keys(switches) as Switch[];
 
 const list = (value: string | null) => (value ? value.split(",").filter(Boolean) : []);
 
-/** Reads options from the page URL, falling back to defaults for anything missing or invalid. */
+/**
+ * Reads options from the page URL, falling back to defaults for anything missing or
+ * invalid.
+ */
 export function readOptions(params: URLSearchParams, game: GameData): Options {
   const version = params.get("version");
   const starter = params.get("starter");

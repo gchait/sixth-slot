@@ -76,7 +76,8 @@ export function buildSpecies(
       const index = typeIndex.get(typeRow.type_id);
       if (index === undefined) {
         errors.push(
-          `${row.identifier} has type ${typeRow.type_id}, which generation ${generation} lacks`,
+          `${row.identifier} has type ${typeRow.type_id}, which generation ` +
+            `${generation} lacks`,
         );
       } else {
         speciesTypes.push(index);

@@ -107,7 +107,10 @@ export function buildEvolutions(
     if (!(item in items)) items[item] = itemNames.get(itemId) ?? item;
     return needStage(file.items[item], context, `items.${item}`);
   };
-  /** The lowest level at which `species` or an earlier form learns a move matching `wanted`. */
+  /**
+   * The lowest level at which `species` or an earlier form learns a move matching
+   * `wanted`.
+   */
   const learnLevel = (from: string, wanted: (moveId: string) => boolean) => {
     let level: number | undefined;
     for (let s: string | undefined = from; s;) {
@@ -222,7 +225,8 @@ export function buildEvolutions(
     if (row.party_species_id) {
       requires.species = speciesById.get(row.party_species_id)!.identifier;
       label.push(
-        `with ${speciesNames.get(row.party_species_id) ?? requires.species} in the party`,
+        `with ${speciesNames.get(row.party_species_id) ?? requires.species} in the ` +
+          "party",
       );
     }
     if (row.party_type_id) {

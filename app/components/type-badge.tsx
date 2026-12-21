@@ -25,7 +25,8 @@ export function TypeBadge({ type, className }: { type: string; className?: strin
   return (
     <span
       className={cn(
-        "inline-flex h-5 items-center rounded px-1.5 text-[11px] font-semibold uppercase tracking-wide",
+        "inline-flex h-5 items-center rounded px-1.5 text-[11px] font-semibold " +
+          "uppercase tracking-wide",
         colors[type] ?? "bg-muted text-foreground",
         className,
       )}

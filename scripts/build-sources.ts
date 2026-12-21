@@ -29,7 +29,9 @@ function plain(name: string): string {
 const pokemonSpelling = (name: string) =>
   name.replace(/\bPokemon\b/g, "Pokémon").replace("Pokéflute", "Poké Flute");
 
-/** An encounter method's name, with PokeAPI's capitalized ambush places in lowercase. */
+/**
+ * An encounter method's name, with PokeAPI's capitalized ambush places in lowercase.
+ */
 const methodName = (name: string) =>
   pokemonSpelling(name).replace(
     /^Ambushed by a Wild Pokémon from (a|the) (.+)$/,
@@ -252,7 +254,8 @@ export function buildSources(
         const wanted = conditions.filter((c) => c.startsWith("trade-"));
         if (wanted.length !== 1) {
           errors.push(
-            `${speciesIdentifier} is traded at ${location.identifier} without exactly one trade condition`,
+            `${speciesIdentifier} is traded at ${location.identifier} without ` +
+              "exactly one trade condition",
           );
           continue;
         }
