@@ -33,10 +33,7 @@ describe("FireRed & LeafGreen", () => {
 
   test("uses typings and base stats from before later changes", () => {
     expect(game.species.clefairy.types).toEqual([type("normal")]);
-    expect(game.species.magnemite.types).toEqual([
-      type("electric"),
-      type("steel"),
-    ]);
+    expect(game.species.magnemite.types).toEqual([type("electric"), type("steel")]);
     expect(game.species.butterfree.stats.spa).toBe(80);
     expect(game.species.pikachu.stats.def).toBe(30);
   });
@@ -114,9 +111,7 @@ describe("FireRed & LeafGreen", () => {
 
   test("does not mistake evolutions by different items for random ones", () => {
     for (const to of ["vaporeon", "jolteon", "flareon"]) {
-      expect(
-        game.evolutions.find((e) => e.to === to)!.requires.random,
-      ).toBeUndefined();
+      expect(game.evolutions.find((e) => e.to === to)!.requires.random).toBeUndefined();
     }
   });
 
@@ -148,9 +143,7 @@ describe("game file checks", () => {
   test("rejects a location PokeAPI does not have", () => {
     const file = readGameFile("firered-leafgreen");
     file.locations["no-such-place"] = 0;
-    expect(() => buildGame(file, tables)).toThrow(
-      "unknown location no-such-place",
-    );
+    expect(() => buildGame(file, tables)).toThrow("unknown location no-such-place");
   });
 
   test("rejects encounters at a location without a stage", () => {
@@ -274,8 +267,7 @@ describe("Emerald", () => {
   });
 
   test("keeps the player's level from dropping at lower-level rematches", () => {
-    const level = (id: string) =>
-      emerald.battles.find((b) => b.id === id)!.level;
+    const level = (id: string) => emerald.battles.find((b) => b.id === id)!.level;
     expect(level("wallace")).toBe(58);
     expect(level("roxanne-rematch")).toBe(58);
   });
@@ -408,9 +400,10 @@ describe("Platinum", () => {
   });
 
   test("evolves by place from the first area reached", () => {
-    expect(platinum.evolutions.find((e) => e.to === "magnezone")).toMatchObject(
-      { label: "at Mt. Coronet", requires: { stage: 2 } },
-    );
+    expect(platinum.evolutions.find((e) => e.to === "magnezone")).toMatchObject({
+      label: "at Mt. Coronet",
+      requires: { stage: 2 },
+    });
   });
 });
 
@@ -475,9 +468,7 @@ describe("Black & White", () => {
 
   test("counts a seasonal encounter only where it is found in every season", () => {
     // Route 6 has Vanillite only in winter, while Cold Storage has it all year.
-    expect(bw.sources.black.vanillite.map((s) => s.location)).not.toContain(
-      "Route 6",
-    );
+    expect(bw.sources.black.vanillite.map((s) => s.location)).not.toContain("Route 6");
     expect(Math.min(...stagesOf("vanillite"))).toBe(4);
   });
 
@@ -491,17 +482,13 @@ describe("Black & White", () => {
 
   test("names the first and last Gym Leaders by starter and version", () => {
     const [striaton] = bw.battles;
-    expect(met(striaton, { version: "black", starter: "snivy" }).name).toBe(
-      "Chili",
-    );
+    expect(met(striaton, { version: "black", starter: "snivy" }).name).toBe("Chili");
     const opelucid = bw.battles.find((b) => b.id === "opelucid")!;
-    expect(met(opelucid, { version: "white", starter: "snivy" }).name).toBe(
-      "Iris",
-    );
+    expect(met(opelucid, { version: "white", starter: "snivy" }).name).toBe("Iris");
     const n = bw.battles.find((b) => b.id === "n")!;
-    expect(
-      met(n, { version: "black", starter: "snivy" }).party[0].species,
-    ).toBe("zekrom");
+    expect(met(n, { version: "black", starter: "snivy" }).party[0].species).toBe(
+      "zekrom",
+    );
   });
 });
 
@@ -601,9 +588,7 @@ describe("battle variants", () => {
       { version: "crystal", name: "Silver" },
     );
     const build = () => buildGame(file, tables);
-    expect(build).toThrow(
-      "champion: several variants for firered with bulbasaur",
-    );
+    expect(build).toThrow("champion: several variants for firered with bulbasaur");
     expect(build).toThrow("champion variant 5: crystal is not a version");
   });
 });

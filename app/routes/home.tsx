@@ -55,10 +55,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {loaderData.games.map((game) => (
             <li key={game.id}>
-              <Link
-                to={`/${game.id}/`}
-                className={cn("block rounded-xl", focusRing)}
-              >
+              <Link to={`/${game.id}/`} className={cn("block rounded-xl", focusRing)}>
                 <Card className="hover:bg-accent/50 transition-colors">
                   <CardHeader className="flex items-center justify-between gap-4">
                     <CardTitle>{game.name}</CardTitle>

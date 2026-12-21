@@ -128,14 +128,9 @@ describe("random evolutions", () => {
 });
 
 describe("evolution requirements", () => {
-  const withRequirement = (
-    to: string,
-    requires: Evolution["requires"],
-  ): GameData => ({
+  const withRequirement = (to: string, requires: Evolution["requires"]): GameData => ({
     ...game,
-    evolutions: game.evolutions.map((e) =>
-      e.to === to ? { ...e, requires } : e,
-    ),
+    evolutions: game.evolutions.map((e) => (e.to === to ? { ...e, requires } : e)),
   });
   const raichuJoins = (g: GameData) =>
     buildCandidates(g, options())
@@ -144,16 +139,12 @@ describe("evolution requirements", () => {
 
   test("wait for another species to be held", () => {
     // Lapras is a gift before Sabrina, the sixth battle.
-    expect(raichuJoins(withRequirement("raichu", { species: "lapras" }))).toBe(
-      5,
-    );
+    expect(raichuJoins(withRequirement("raichu", { species: "lapras" }))).toBe(5);
   });
 
   test("wait for a party member of a type", () => {
     // Ghosts can first be caught before Koga, the fifth battle.
     const ghost = game.types.indexOf("ghost");
-    expect(raichuJoins(withRequirement("raichu", { partyType: ghost }))).toBe(
-      4,
-    );
+    expect(raichuJoins(withRequirement("raichu", { partyType: ghost }))).toBe(4);
   });
 });

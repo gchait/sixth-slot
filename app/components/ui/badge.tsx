@@ -18,8 +18,7 @@ function Badge({
   className,
   variant,
   ...props
-}: React.ComponentProps<"span"> &
-  Required<VariantProps<typeof badgeVariants>>) {
+}: React.ComponentProps<"span"> & Required<VariantProps<typeof badgeVariants>>) {
   return (
     <span
       data-slot="badge"

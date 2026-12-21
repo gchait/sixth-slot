@@ -18,9 +18,7 @@ describe("parseCsv", () => {
   });
 
   test("rejects a record with the wrong number of fields", () => {
-    expect(() => parseCsv("a,b\n1\n")).toThrow(
-      "record 1 has 1 fields, expected 2",
-    );
+    expect(() => parseCsv("a,b\n1\n")).toThrow("record 1 has 1 fields, expected 2");
   });
 
   test("rejects an unterminated quote", () => {

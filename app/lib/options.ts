@@ -18,8 +18,7 @@ type Switch = keyof typeof switches;
 
 const switchKeys = Object.keys(switches) as Switch[];
 
-const list = (value: string | null) =>
-  value ? value.split(",").filter(Boolean) : [];
+const list = (value: string | null) => (value ? value.split(",").filter(Boolean) : []);
 
 /** Reads options from the page URL, falling back to defaults for anything missing or invalid. */
 export function readOptions(params: URLSearchParams, game: GameData): Options {
@@ -33,8 +32,7 @@ export function readOptions(params: URLSearchParams, game: GameData): Options {
     version: game.versions.some((v) => v.id === version)
       ? version!
       : game.versions[0].id,
-    starter:
-      starter && game.starters.includes(starter) ? starter : game.starters[0],
+    starter: starter && game.starters.includes(starter) ? starter : game.starters[0],
     uniqueTypes: on("uniqueTypes"),
     allowLegendaries: on("allowLegendaries"),
     allowTradeEvolutions: on("allowTradeEvolutions"),
@@ -46,15 +44,10 @@ export function readOptions(params: URLSearchParams, game: GameData): Options {
 }
 
 /** Writes options to URL parameters, leaving out defaults so links stay short. */
-export function writeOptions(
-  options: Options,
-  game: GameData,
-): URLSearchParams {
+export function writeOptions(options: Options, game: GameData): URLSearchParams {
   const params = new URLSearchParams();
-  if (options.version !== game.versions[0].id)
-    params.set("version", options.version);
-  if (options.starter !== game.starters[0])
-    params.set("starter", options.starter);
+  if (options.version !== game.versions[0].id) params.set("version", options.version);
+  if (options.starter !== game.starters[0]) params.set("starter", options.starter);
   for (const key of switchKeys) {
     if (options[key] !== defaultOptions[key])
       params.set(switches[key], options[key] ? "1" : "0");

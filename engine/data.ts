@@ -169,10 +169,7 @@ export function fieldMoveNames(game: GameData): string {
 
 /** The sprite URL of one species. */
 export function spriteOf(game: GameData, species: string): string {
-  return game.sprite.replace(
-    "{national}",
-    String(game.species[species].national),
-  );
+  return game.sprite.replace("{national}", String(game.species[species].national));
 }
 
 /** Whether a variant is the one for a player's version and starter. */

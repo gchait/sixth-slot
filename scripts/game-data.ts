@@ -59,9 +59,7 @@ function cornerIsTransparent(png: Buffer): boolean {
 export async function sprite(name: string, url: string): Promise<Sprite> {
   const png = await pinnedFile(url);
   if (!cornerIsTransparent(png)) {
-    throw new Error(
-      `${url} has a solid background; use a transparent sprite set`,
-    );
+    throw new Error(`${url} has a solid background; use a transparent sprite set`);
   }
   return {
     name,
@@ -94,9 +92,7 @@ export async function writeGameData(): Promise<void> {
       id,
       name: game.name,
       starters: await Promise.all(
-        game.starters.map((s) =>
-          sprite(game.species[s].name, spriteOf(game, s)),
-        ),
+        game.starters.map((s) => sprite(game.species[s].name, spriteOf(game, s))),
       ),
     });
     releaseOrder.set(id, order.get(file.versionGroup)!);

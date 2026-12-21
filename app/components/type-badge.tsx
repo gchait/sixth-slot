@@ -21,13 +21,7 @@ const colors: Record<string, string> = {
   fairy: "bg-[#ee99ac] text-neutral-900",
 };
 
-export function TypeBadge({
-  type,
-  className,
-}: {
-  type: string;
-  className?: string;
-}) {
+export function TypeBadge({ type, className }: { type: string; className?: string }) {
   return (
     <span
       className={cn(

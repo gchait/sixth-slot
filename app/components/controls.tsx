@@ -175,17 +175,13 @@ export function Controls({
         game={game}
         title="Pinned"
         ids={options.pinned}
-        onRemove={(id) =>
-          set({ pinned: options.pinned.filter((p) => p !== id) })
-        }
+        onRemove={(id) => set({ pinned: options.pinned.filter((p) => p !== id) })}
       />
       <Chips
         game={game}
         title="Excluded"
         ids={options.banned}
-        onRemove={(id) =>
-          set({ banned: options.banned.filter((b) => b !== id) })
-        }
+        onRemove={(id) => set({ banned: options.banned.filter((b) => b !== id) })}
       />
     </div>
   );

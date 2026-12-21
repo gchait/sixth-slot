@@ -28,9 +28,7 @@ export function groupBy(table: Table, key: string): Map<string, Row[]> {
  * that is still >= `generation`, or the current value if there is none.
  */
 export function pastFor(rows: Table, generation: number): Table {
-  const applicable = rows.filter(
-    (row) => Number(row.generation_id) >= generation,
-  );
+  const applicable = rows.filter((row) => Number(row.generation_id) >= generation);
   if (applicable.length === 0) return [];
   const last = Math.min(...applicable.map((row) => Number(row.generation_id)));
   return applicable.filter((row) => Number(row.generation_id) === last);
@@ -79,8 +77,7 @@ export function buildContext(file: GameFile, t: Tables): BuildContext {
   const versionGroup = t.version_groups.find(
     (vg) => vg.identifier === file.versionGroup,
   );
-  if (!versionGroup)
-    throw new Error(`unknown version group ${file.versionGroup}`);
+  if (!versionGroup) throw new Error(`unknown version group ${file.versionGroup}`);
   const generation = Number(versionGroup.generation_id);
 
   const versionNames = englishNames(t.version_names, "version_id");
@@ -108,9 +105,7 @@ export function buildContext(file: GameFile, t: Tables): BuildContext {
     versionGroup,
     generation,
     groupOrder: Number(versionGroup.order),
-    groupOrderById: new Map(
-      t.version_groups.map((vg) => [vg.id, Number(vg.order)]),
-    ),
+    groupOrderById: new Map(t.version_groups.map((vg) => [vg.id, Number(vg.order)])),
     versions,
     versionIds,
     speciesById: indexBy(t.pokemon_species, "id"),
@@ -123,9 +118,7 @@ export function buildContext(file: GameFile, t: Tables): BuildContext {
     ),
     pokemonSpecies: new Map(t.pokemon.map((row) => [row.id, row.species_id])),
     moveRowsById: indexBy(t.moves, "id"),
-    moveIdsByIdentifier: new Map(
-      t.moves.map((row) => [row.identifier, row.id]),
-    ),
+    moveIdsByIdentifier: new Map(t.moves.map((row) => [row.identifier, row.id])),
     moveNames: englishNames(t.move_names, "move_id"),
     locationsById: indexBy(t.locations, "id"),
     locationNames: englishNames(t.location_names, "location_id"),

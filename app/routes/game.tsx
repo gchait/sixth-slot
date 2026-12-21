@@ -71,10 +71,7 @@ function Results({
   const team = result.teams[index];
   const rows = useMemo(() => aligned(result.teams), [result]);
   const members = useMemo(
-    () =>
-      (rows[index] ?? []).map((id) =>
-        result.candidates.find((c) => c.id === id)!,
-      ),
+    () => (rows[index] ?? []).map((id) => result.candidates.find((c) => c.id === id)!),
     [rows, index, result],
   );
   const teamSection = useRef<HTMLElement>(null);
@@ -109,8 +106,7 @@ function Results({
         ? options.pinned.filter((p) => p !== id)
         : [...options.pinned, id],
     });
-  const ban = (id: string) =>
-    onChange({ ...options, banned: [...options.banned, id] });
+  const ban = (id: string) => onChange({ ...options, banned: [...options.banned, id] });
 
   return (
     <div className="space-y-8">
@@ -159,17 +155,13 @@ function Results({
                     choice(i === selected),
                   )}
                 >
-                  <span className="text-muted-foreground w-6 text-sm">
-                    #{i + 1}
-                  </span>
+                  <span className="text-muted-foreground w-6 text-sm">#{i + 1}</span>
                   <span className="flex min-w-0 flex-1 flex-wrap">
                     {rows[i].map((id) => (
                       <Sprite key={id} game={game} species={id} size={40} />
                     ))}
                   </span>
-                  <span className="text-sm tabular-nums">
-                    {percent(t.score)}
-                  </span>
+                  <span className="text-sm tabular-nums">{percent(t.score)}</span>
                 </button>
               </li>
             ))}
@@ -181,8 +173,7 @@ function Results({
         <div>
           <h2 className="text-lg font-semibold">Battle by battle</h2>
           <p className="text-muted-foreground text-sm">
-            Each opponent and the member best suited to it, in the form it has
-            by then.
+            Each opponent and the member best suited to it, in the form it has by then.
           </p>
         </div>
         <BattleTable game={game} options={options} reports={reports} />
@@ -240,11 +231,7 @@ function Builder({ game }: { game: GameData }) {
       </aside>
       <div>
         {response === null ? (
-          <div
-            className="space-y-3"
-            aria-busy="true"
-            aria-label="Searching for teams"
-          >
+          <div className="space-y-3" aria-busy="true" aria-label="Searching for teams">
             <Skeleton className="h-7 w-48" />
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {Array.from({ length: 6 }, (_, i) => (

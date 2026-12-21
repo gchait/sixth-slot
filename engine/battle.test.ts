@@ -22,12 +22,8 @@ beforeAll(async () => {
 describe("battle math", () => {
   test("computes stats with the generation III formula", () => {
     // Pikachu: base HP 35, Speed 90, at level 50 with 15 IVs and no EVs.
-    expect(stat(game.species.pikachu, "hp", 50)).toBe(
-      Math.floor((70 + 15) / 2) + 60,
-    );
-    expect(stat(game.species.pikachu, "spe", 50)).toBe(
-      Math.floor((180 + 15) / 2) + 5,
-    );
+    expect(stat(game.species.pikachu, "hp", 50)).toBe(Math.floor((70 + 15) / 2) + 60);
+    expect(stat(game.species.pikachu, "spe", 50)).toBe(Math.floor((180 + 15) / 2) + 5);
   });
 
   test("gives Shedinja 1 HP at every level", async () => {
@@ -52,12 +48,10 @@ describe("battle math", () => {
 
   test("deals fixed damage regardless of stats, but not to immune types", () => {
     const { machamp, rattata, gastly } = game.species;
-    expect(
-      damageFraction(game, "seismic-toss", machamp, 30, rattata, 30),
-    ).toBeCloseTo(30 / stat(rattata, "hp", 30));
-    expect(damageFraction(game, "seismic-toss", machamp, 30, gastly, 30)).toBe(
-      0,
+    expect(damageFraction(game, "seismic-toss", machamp, 30, rattata, 30)).toBeCloseTo(
+      30 / stat(rattata, "hp", 30),
     );
+    expect(damageFraction(game, "seismic-toss", machamp, 30, gastly, 30)).toBe(0);
   });
 
   test("blocks Electric with Motor Drive and Water with Dry Skin, which takes more from Fire", () => {
@@ -93,9 +87,9 @@ describe("battle math", () => {
     const water = damageFraction(game, "water-gun", squirtle, 20, geodude, 20);
     const neutral = damageFraction(game, "tackle", squirtle, 20, geodude, 20);
     expect(water).toBeGreaterThan(neutral * 4);
-    expect(
-      damageFraction(game, "tackle", rattata, 20, game.species.gastly, 20),
-    ).toBe(0);
+    expect(damageFraction(game, "tackle", rattata, 20, game.species.gastly, 20)).toBe(
+      0,
+    );
   });
 
   test("scores a mirror match as even", () => {
@@ -113,10 +107,9 @@ describe("battle math", () => {
   });
 
   test("knows moves learned by earlier forms and HMs obtained by then", () => {
-    const blastoise = buildCandidates(
-      game,
-      fireRed({ starter: "squirtle" }),
-    ).find((c) => c.id === "blastoise")!;
+    const blastoise = buildCandidates(game, fireRed({ starter: "squirtle" })).find(
+      (c) => c.id === "blastoise",
+    )!;
     const moves = knownMoves(game, blastoise, 4);
     expect(moves).toContain("water-gun");
     expect(moves).toContain("surf");
@@ -154,29 +147,21 @@ describe("abilities", () => {
     const emerald = await loadGame("emerald");
     const { shedinja, linoone } = emerald.species;
     const moves = ["headbutt", "shadow-ball"];
-    expect(
-      matchup(emerald, linoone, ["headbutt"], 50, shedinja, [], 50).score,
-    ).toBe(-MATCHUP_LIMIT);
+    expect(matchup(emerald, linoone, ["headbutt"], 50, shedinja, [], 50).score).toBe(
+      -MATCHUP_LIMIT,
+    );
     expect(matchup(emerald, linoone, moves, 50, shedinja, [], 50).move).toBe(
       "shadow-ball",
     );
     // A member's Wonder Guard is left out.
     expect(
-      matchup(emerald, shedinja, ["shadow-ball"], 50, linoone, ["surf"], 50)
-        .threat,
+      matchup(emerald, shedinja, ["shadow-ball"], 50, linoone, ["surf"], 50).threat,
     ).toBe("surf");
   });
 
   test("make a Pokémon sure to have Levitate immune to Ground", () => {
     expect(
-      damageFraction(
-        game,
-        "dig",
-        game.species.sandslash,
-        30,
-        game.species.gengar,
-        30,
-      ),
+      damageFraction(game, "dig", game.species.sandslash, 30, game.species.gengar, 30),
     ).toBe(0);
   });
 

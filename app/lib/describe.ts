@@ -5,11 +5,7 @@ import { met, type GameData, type Source } from "../../engine/data.ts";
  * "Before Brock": a stage, named by the battle it leads to, with the battle's
  * title when the opponent was met before, as in a rematch.
  */
-export function stageName(
-  game: GameData,
-  options: Options,
-  stage: number,
-): string {
+export function stageName(game: GameData, options: Options, stage: number): string {
   const battle = game.battles[stage];
   const { name } = met(battle, options);
   const again = game.battles
@@ -45,8 +41,7 @@ export function describeSource(game: GameData, source: PlacedSource): string {
   const name = game.species[source.species].name;
   if ("gives" in source)
     return `${name} · ${source.location} · trade your ${game.species[source.gives].name}`;
-  if ("givesAny" in source)
-    return `${name} · ${source.location} · trade any Pokémon`;
+  if ("givesAny" in source) return `${name} · ${source.location} · trade any Pokémon`;
   const [min, max] = source.levels;
   const levels = min === max ? `Lv ${min}` : `Lv ${min}–${max}`;
   const method =
@@ -58,14 +53,9 @@ export function describeSource(game: GameData, source: PlacedSource): string {
  * "Charmander → Charmeleon (Lv 16) → Charizard (Lv 36)", from the first form
  * that can be obtained; undefined when that is the final form.
  */
-export function describeLine(
-  game: GameData,
-  candidate: Candidate,
-): string | undefined {
+export function describeLine(game: GameData, candidate: Candidate): string | undefined {
   const { line, evolves, sources } = candidate;
-  const first = line.findIndex((species) =>
-    sources.some((s) => s.species === species),
-  );
+  const first = line.findIndex((species) => sources.some((s) => s.species === species));
   if (first === line.length - 1) return undefined;
   return line
     .map((species, i) => {

@@ -9,8 +9,7 @@ function rating(score: number | null): {
   label: string;
   className: string;
 } {
-  if (score === null)
-    return { label: "No answer", className: "text-destructive" };
+  if (score === null) return { label: "No answer", className: "text-destructive" };
   if (score >= 1)
     return {
       label: "Strong",
@@ -84,12 +83,7 @@ export function BattleTable({
                         </>
                       )}
                     </span>
-                    <span
-                      className={cn(
-                        "shrink-0 text-xs font-medium",
-                        r.className,
-                      )}
-                    >
+                    <span className={cn("shrink-0 text-xs font-medium", r.className)}>
                       {r.label}
                     </span>
                   </li>

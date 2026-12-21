@@ -7,17 +7,8 @@ import { TypeBadge } from "~/components/type-badge";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent } from "~/components/ui/card";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "~/components/ui/tooltip";
-import {
-  describeLine,
-  describeSource,
-  mergePlaces,
-  stageName,
-} from "~/lib/describe";
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/tooltip";
+import { describeLine, describeSource, mergePlaces, stageName } from "~/lib/describe";
 
 export function MemberCard({
   game,
@@ -52,9 +43,7 @@ export function MemberCard({
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <h3 className="truncate font-semibold leading-tight">
-                {species.name}
-              </h3>
+              <h3 className="truncate font-semibold leading-tight">{species.name}</h3>
               <div className="mt-1 flex flex-wrap gap-1">
                 {species.types.map((t) => (
                   <TypeBadge key={t} type={game.types[t]} />

@@ -1,12 +1,7 @@
 // Types, the type chart and damaging moves as they were in the game's
 // generation and version group, and which Pokémon learn which moves.
 import type { FieldMove, Move } from "../engine/data.ts";
-import {
-  groupBy,
-  indexBy,
-  pastFor,
-  type BuildContext,
-} from "./build-context.ts";
+import { groupBy, indexBy, pastFor, type BuildContext } from "./build-context.ts";
 import { identifierById } from "./pokeapi.ts";
 
 type Row = Record<string, string>;
@@ -73,10 +68,7 @@ export interface TypeTable {
 /** Types and the type chart as they were in this generation. */
 export function buildTypes({ t, generation }: BuildContext): TypeTable {
   const typeRows = t.types
-    .filter(
-      (row) =>
-        Number(row.generation_id) <= generation && Number(row.id) < 10000,
-    )
+    .filter((row) => Number(row.generation_id) <= generation && Number(row.id) < 10000)
     .sort((a, b) => Number(a.id) - Number(b.id));
   const typeIndex = new Map(typeRows.map((row, i) => [row.id, i]));
   const types = typeRows.map((row) => row.identifier);
@@ -145,8 +137,7 @@ export function buildMoves(
     const row = moveRowsById.get(moveId)!;
     const later = (changelog.get(moveId) ?? [])
       .filter(
-        (c) =>
-          (groupOrderById.get(c.changed_in_version_group_id) ?? 0) > groupOrder,
+        (c) => (groupOrderById.get(c.changed_in_version_group_id) ?? 0) > groupOrder,
       )
       .sort(
         (a, b) =>
@@ -159,9 +150,7 @@ export function buildMoves(
     const corrected = file.correctedMovePower[row.identifier];
     if (corrected !== undefined) {
       if (corrected === power)
-        errors.push(
-          `correctedMovePower.${row.identifier}: PokeAPI has ${power}`,
-        );
+        errors.push(`correctedMovePower.${row.identifier}: PokeAPI has ${power}`);
       power = corrected;
     }
     const fixed = fixedDamageByEffect[effectId];
@@ -169,8 +158,7 @@ export function buildMoves(
     if ((!power && fixed === undefined) || drawback === 0) return undefined;
     // An empty accuracy means the move never misses.
     const accuracy =
-      Number(later.find((c) => c.accuracy)?.accuracy ?? row.accuracy) / 100 ||
-      1;
+      Number(later.find((c) => c.accuracy)?.accuracy ?? row.accuracy) / 100 || 1;
     const meta = metaByMove.get(moveId);
     const strikes = meta?.min_hits
       ? averageStrikes(Number(meta.min_hits), Number(meta.max_hits), generation)
@@ -230,13 +218,9 @@ export function buildMoves(
   for (const [move, stage] of Object.entries(file.fieldMoves)) {
     const moveId = moveIdsByIdentifier.get(move);
     if (!moveId) errors.push(`fieldMoves: unknown move ${move}`);
-    else
-      fieldMoves.push({ id: move, name: moveNames.get(moveId) ?? move, stage });
+    else fieldMoves.push({ id: move, name: moveNames.get(moveId) ?? move, stage });
     const obtained = file.hms[move];
-    if (
-      obtained !== undefined &&
-      !(typeof obtained === "number" && obtained <= stage)
-    )
+    if (obtained !== undefined && !(typeof obtained === "number" && obtained <= stage))
       errors.push(`fieldMoves.${move}: works before hms.${move} is obtained`);
   }
   const isFieldMove = (row: Row) =>

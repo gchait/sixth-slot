@@ -15,11 +15,7 @@ test("lists the games in PokeAPI's order, each once", async () => {
   expect(ids.indexOf("crystal")).toBeLessThan(ids.indexOf("emerald"));
   expect(ids.indexOf("black-2-white-2")).toBeLessThan(ids.indexOf("x-y"));
   expect(games.find((g) => g.id === "crystal")).toMatchObject({
-    starters: [
-      { name: "Chikorita" },
-      { name: "Cyndaquil" },
-      { name: "Totodile" },
-    ],
+    starters: [{ name: "Chikorita" }, { name: "Cyndaquil" }, { name: "Totodile" }],
   });
 });
 

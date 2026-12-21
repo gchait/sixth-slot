@@ -48,24 +48,14 @@ export function effectiveness(
 ): number {
   const typeName = game.types[moveType];
   for (const [ability, { type, since = 0 }] of Object.entries(immunities)) {
-    if (
-      typeName === type &&
-      game.generation >= since &&
-      always(defender, ability)
-    )
+    if (typeName === type && game.generation >= since && always(defender, ability))
       return 0;
   }
   let ability = 1;
-  if (
-    (typeName === "fire" || typeName === "ice") &&
-    always(defender, "thick-fat")
-  )
+  if ((typeName === "fire" || typeName === "ice") && always(defender, "thick-fat"))
     ability *= 0.5;
   if (typeName === "fire" && always(defender, "dry-skin")) ability *= 1.25;
-  return defender.types.reduce(
-    (m, t) => m * game.typeChart[moveType][t],
-    ability,
-  );
+  return defender.types.reduce((m, t) => m * game.typeChart[moveType][t], ability);
 }
 
 /**
@@ -98,8 +88,7 @@ export function damageFraction(
   } else {
     const attack = stat(attacker, physical ? "atk" : "spa", attackerLevel);
     const defense = stat(defender, physical ? "def" : "spd", defenderLevel);
-    const base =
-      (((2 * attackerLevel) / 5 + 2) * power * attack) / defense / 50 + 2;
+    const base = (((2 * attackerLevel) / 5 + 2) * power * attack) / defense / 50 + 2;
     const stab = attacker.types.includes(type) ? 1.5 : 1;
     damage = base * stab * multiplier * offenseFactor(attacker, physical);
   }
@@ -144,8 +133,7 @@ export function knownMoves(
 ): Set<string> {
   const form = candidate.forms[battle];
   const level = game.battles[battle].level;
-  const reteach =
-    game.moveRelearner !== undefined && game.moveRelearner <= battle;
+  const reteach = game.moveRelearner !== undefined && game.moveRelearner <= battle;
   const known = new Set<string>();
   const first = candidate.firstForms[battle];
   candidate.line.slice(first, form + 1).forEach((species, offset) => {
@@ -196,14 +184,7 @@ export function matchup(
         (move) => effectiveness(game, game.moves[move].type, opponent) > 1,
       )
     : memberMoves;
-  const dealt = bestMove(
-    game,
-    usable,
-    member,
-    memberLevel,
-    opponent,
-    opponentLevel,
-  );
+  const dealt = bestMove(game, usable, member, memberLevel, opponent, opponentLevel);
   const taken = bestMove(
     game,
     opponentMoves,

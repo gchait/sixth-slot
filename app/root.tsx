@@ -39,9 +39,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <TooltipProvider>{children}</TooltipProvider>
         <footer className="text-muted-foreground mx-auto max-w-4xl px-4 pb-8 text-center text-xs">
-          An unofficial fan project, not affiliated with or endorsed by
-          Nintendo, Creatures Inc. or GAME FREAK inc., who own Pokémon. Data
-          from{" "}
+          An unofficial fan project, not affiliated with or endorsed by Nintendo,
+          Creatures Inc. or GAME FREAK inc., who own Pokémon. Data from{" "}
           <a className={link} href="https://pokeapi.co">
             PokeAPI
           </a>{" "}

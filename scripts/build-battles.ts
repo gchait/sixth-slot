@@ -13,13 +13,7 @@ import type { MoveCatalog } from "./build-moves.ts";
 import type { SpeciesCatalog } from "./build-species.ts";
 
 export function buildBattles(
-  {
-    file,
-    errors,
-    versionIds,
-    speciesByIdentifier,
-    moveIdsByIdentifier,
-  }: BuildContext,
+  { file, errors, versionIds, speciesByIdentifier, moveIdsByIdentifier }: BuildContext,
   { damagingMove }: MoveCatalog,
   { addSpecies }: SpeciesCatalog,
   starters: string[],
@@ -76,16 +70,12 @@ export function buildBattles(
     for (const version of versionIds) {
       for (const starter of starters) {
         const player = `${version} with ${starter}`;
-        const matching = variants.filter((v) =>
-          isMetBy(v, { version, starter }),
-        );
+        const matching = variants.filter((v) => isMetBy(v, { version, starter }));
         if (matching.length > 1)
           errors.push(`${battle.id}: several variants for ${player}`);
         const { name, party } = met(built, { version, starter });
-        if (name === undefined)
-          errors.push(`${battle.id}: no name for ${player}`);
-        if (party === undefined)
-          errors.push(`${battle.id}: no party for ${player}`);
+        if (name === undefined) errors.push(`${battle.id}: no name for ${player}`);
+        if (party === undefined) errors.push(`${battle.id}: no party for ${player}`);
       }
     }
     level = Math.max(
@@ -99,12 +89,7 @@ export function buildBattles(
   });
 
   const firstPostgame = battles.findIndex((b) => b.postgame);
-  if (
-    firstPostgame >= 0 &&
-    battles.slice(firstPostgame).some((b) => !b.postgame)
-  )
-    errors.push(
-      "battles: post-game battles must come after every story battle",
-    );
+  if (firstPostgame >= 0 && battles.slice(firstPostgame).some((b) => !b.postgame))
+    errors.push("battles: post-game battles must come after every story battle");
   return battles;
 }

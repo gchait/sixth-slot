@@ -2,12 +2,7 @@
 // PokeAPI encounter placed at the stage the game file gives its location,
 // method and conditions.
 import type { Source } from "../engine/data.ts";
-import {
-  groupBy,
-  indexBy,
-  inVersion,
-  type BuildContext,
-} from "./build-context.ts";
+import { groupBy, indexBy, inVersion, type BuildContext } from "./build-context.ts";
 import type { SpeciesCatalog } from "./build-species.ts";
 import { englishNames, identifierById } from "./pokeapi.ts";
 
@@ -54,9 +49,7 @@ function missingEncounters({
   const locations = indexBy(t.locations, "identifier");
   const methods = indexBy(t.encounter_methods, "identifier");
   const slots = indexBy(t.encounter_slots, "id");
-  const versions = t.versions.filter(
-    (v) => v.version_group_id === versionGroup.id,
-  );
+  const versions = t.versions.filter((v) => v.version_group_id === versionGroup.id);
   const rows: Record<string, string>[] = [];
   for (const [key, list] of Object.entries(file.missingEncounters)) {
     const [place, methodIdentifier] = key.split("@");
@@ -68,13 +61,10 @@ function missingEncounters({
     );
     const slot = t.encounter_slots.find(
       (s) =>
-        s.version_group_id === versionGroup.id &&
-        s.encounter_method_id === method?.id,
+        s.version_group_id === versionGroup.id && s.encounter_method_id === method?.id,
     );
     if (!area || !slot) {
-      errors.push(
-        `missingEncounters: ${key} is no area and method of this game`,
-      );
+      errors.push(`missingEncounters: ${key} is no area and method of this game`);
       continue;
     }
     for (const { species, levels } of list) {
@@ -94,8 +84,7 @@ function missingEncounters({
             Number(e.max_level) === levels[1] &&
             slots.get(e.encounter_slot_id)!.encounter_method_id === method!.id,
         );
-        if (listed)
-          errors.push(`missingEncounters: PokeAPI has ${species} at ${key}`);
+        if (listed) errors.push(`missingEncounters: PokeAPI has ${species} at ${key}`);
         rows.push({
           id: `missing:${version.id}:${key}:${species}`,
           version_id: version.id,
@@ -115,9 +104,7 @@ function missingEncounters({
 function checkLocationKeys({ file, t, errors }: BuildContext) {
   const locationsByIdentifier = indexBy(t.locations, "identifier");
   const areasByLocation = groupBy(t.location_areas, "location_id");
-  const methodIdentifiers = new Set(
-    t.encounter_methods.map((row) => row.identifier),
-  );
+  const methodIdentifiers = new Set(t.encounter_methods.map((row) => row.identifier));
   for (const key of [
     ...Object.keys(file.locations),
     ...Object.keys(file.wrongEncounters),
@@ -160,10 +147,7 @@ export function buildSources(
   } = context;
   const slots = indexBy(t.encounter_slots, "id");
   const methodsById = indexBy(t.encounter_methods, "id");
-  const methodNames = englishNames(
-    t.encounter_method_prose,
-    "encounter_method_id",
-  );
+  const methodNames = englishNames(t.encounter_method_prose, "encounter_method_id");
   const areas = indexBy(t.location_areas, "id");
   const areaNames = englishNames(t.location_area_prose, "location_area_id");
   const unmapped = new Set<string>();
@@ -191,10 +175,7 @@ export function buildSources(
     "encounter_condition_id",
   );
   /** An encounter apart from its conditions ruled "always". */
-  const sameEncounter = (
-    encounter: Record<string, string>,
-    conditions: string[],
-  ) =>
+  const sameEncounter = (encounter: Record<string, string>, conditions: string[]) =>
     [
       encounter.version_id,
       encounter.location_area_id,
@@ -220,9 +201,7 @@ export function buildSources(
     (v) => v.version_group_id === versionGroup.id,
   )) {
     const merged = new Map<string, Source & { species: string }>();
-    for (const encounter of encounters.filter(
-      (e) => e.version_id === version.id,
-    )) {
+    for (const encounter of encounters.filter((e) => e.version_id === version.id)) {
       const area = areas.get(encounter.location_area_id)!;
       const location = locationsById.get(area.location_id)!;
       const method = methodsById.get(
@@ -298,8 +277,7 @@ export function buildSources(
             valueRows.get(condition)!.encounter_condition_id,
           )!;
           if (!values.every((v) => found.has(v.identifier))) available = false;
-        } else if (!rule || typeof rule.placement !== "number")
-          available = false;
+        } else if (!rule || typeof rule.placement !== "number") available = false;
         else stage = Math.max(stage, rule.placement);
       }
       if (!available) continue;
@@ -311,10 +289,7 @@ export function buildSources(
       const once = oneTimeMethods.has(method.identifier);
       const areaName =
         area.identifier && once
-          ? pokemonSpelling(areaNames.get(area.id) ?? "").replace(
-              / \([^()]*\)$/,
-              "",
-            )
+          ? pokemonSpelling(areaNames.get(area.id) ?? "").replace(/ \([^()]*\)$/, "")
           : undefined;
       const levels: [number, number] = [
         Number(encounter.min_level),
@@ -332,11 +307,7 @@ export function buildSources(
               : `${locationName} (${areaName})`,
         method: methodName(methodNames.get(method.id) ?? method.identifier),
         ...(once && { once }),
-        ...(gives
-          ? { gives }
-          : givesAny
-            ? { givesAny: true as const }
-            : { levels }),
+        ...(gives ? { gives } : givesAny ? { givesAny: true as const } : { levels }),
       };
       const key = `${source.species}|${source.location}|${source.method}|${stage}`;
       const existing = merged.get(key);
@@ -353,9 +324,7 @@ export function buildSources(
     for (const { species: id, ...source } of merged.values())
       (bySpecies[id] ??= []).push(source);
     for (const list of Object.values(bySpecies)) {
-      list.sort(
-        (a, b) => a.stage - b.stage || a.location.localeCompare(b.location),
-      );
+      list.sort((a, b) => a.stage - b.stage || a.location.localeCompare(b.location));
     }
     sources[version.identifier] = bySpecies;
   }
@@ -382,8 +351,7 @@ export function buildSources(
     const gifts = Object.values(sources)
       .flatMap((bySpecies) => bySpecies[gift] ?? [])
       .filter((source) => source.once && !("gives" in source));
-    if (gifts.length === 0)
-      errors.push(`giftsByStarter: ${gift} is not a gift`);
+    if (gifts.length === 0) errors.push(`giftsByStarter: ${gift} is not a gift`);
     for (const source of gifts) source.starter = starter;
   }
   return sources;

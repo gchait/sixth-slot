@@ -1,5 +1,5 @@
 {
-  "overrides": [
-    { "files": "data/games/*.yaml", "options": { "printWidth": 120 } }
-  ]
+  "printWidth": 88,
+  "proseWrap": "always",
+  "overrides": [{ "files": "data/games/*.yaml", "options": { "printWidth": 120 } }]
 }

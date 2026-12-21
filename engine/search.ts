@@ -81,9 +81,7 @@ function weaknessMask(game: GameData, candidate: Candidate): number {
   const species = game.species[candidate.id];
   return game.types.reduce(
     (mask, _, attacking) =>
-      effectiveness(game, attacking, species) > 1
-        ? mask | (1 << attacking)
-        : mask,
+      effectiveness(game, attacking, species) > 1 ? mask | (1 << attacking) : mask,
     0,
   );
 }
@@ -99,11 +97,7 @@ function sharedWeaknessPenalty(game: GameData, masks: number[]): number {
   return excess * SHARED_WEAKNESS_PENALTY;
 }
 
-export function search(
-  game: GameData,
-  options: Options,
-  limit = 10,
-): SearchResult {
+export function search(game: GameData, options: Options, limit = 10): SearchResult {
   const all = buildCandidates(game, options);
   const banned = new Set(options.banned);
   // The starter is always on the team, so excluding it has no effect.
@@ -151,9 +145,7 @@ export function search(
     ]),
   );
   const groupOf = new Map<string, number>();
-  game.exclusiveGroups.forEach((group, i) =>
-    group.forEach((s) => groupOf.set(s, i)),
-  );
+  game.exclusiveGroups.forEach((group, i) => group.forEach((s) => groupOf.set(s, i)));
 
   // Optional members, strongest alone first, so good teams are found early.
   const individual = (c: Candidate) =>
@@ -173,14 +165,11 @@ export function search(
   const weak = new Map(candidates.map((c) => [c, weaknessMask(game, c)]));
   const fieldMask = (c: Candidate) =>
     game.fieldMoves.reduce(
-      (mask, move, i) =>
-        c.fieldMoves.includes(move.id) ? mask | (1 << i) : mask,
+      (mask, move, i) => (c.fieldMoves.includes(move.id) ? mask | (1 << i) : mask),
       0,
     );
   const fields = optional.map(fieldMask);
-  const needed = options.carryFieldMoves
-    ? (1 << game.fieldMoves.length) - 1
-    : 0;
+  const needed = options.carryFieldMoves ? (1 << game.fieldMoves.length) - 1 : 0;
   // reachable[i] is the field moves some optional member from i on can carry.
   const reachable = new Array<number>(n + 1).fill(0);
   for (let i = n - 1; i >= 0; i--) reachable[i] = reachable[i + 1] | fields[i];
@@ -198,12 +187,7 @@ export function search(
     familiesTaken.includes(family) ||
     (groupsTaken & groupBits) !== 0 ||
     (options.uniqueTypes && (typesTaken & typeBits) !== 0);
-  const join = (
-    c: Candidate,
-    family: string,
-    typeBits: number,
-    groupBits: number,
-  ) => {
+  const join = (c: Candidate, family: string, typeBits: number, groupBits: number) => {
     if (clashes(family, typeBits, groupBits)) return false;
     members.push(c);
     familiesTaken.push(family);
@@ -221,15 +205,9 @@ export function search(
   // best[d] is, per opponent, the team's best value after d members. open[d]
   // lists the first openCount[d] opponents below the matchup limit, the only
   // ones a further member can improve.
-  const best = Array.from(
-    { length: TEAM_SIZE + 1 },
-    () => new Float64Array(width),
-  );
+  const best = Array.from({ length: TEAM_SIZE + 1 }, () => new Float64Array(width));
   best[0].fill(-MATCHUP_LIMIT);
-  const open = Array.from(
-    { length: TEAM_SIZE + 1 },
-    () => new Int32Array(width),
-  );
+  const open = Array.from({ length: TEAM_SIZE + 1 }, () => new Int32Array(width));
   const openCount = new Int32Array(TEAM_SIZE + 1);
   for (let o = 0; o < width; o++) open[0][o] = o;
   openCount[0] = width;
@@ -397,20 +375,14 @@ export function explain(
         return answer;
       });
     const score =
-      answers.reduce(
-        (sum, a) => sum + (a.matchup?.score ?? -MATCHUP_LIMIT),
-        0,
-      ) / answers.length;
+      answers.reduce((sum, a) => sum + (a.matchup?.score ?? -MATCHUP_LIMIT), 0) /
+      answers.length;
     return { battle: b, score, answers };
   });
 }
 
 /** A team's score, computed directly rather than through the search. */
-export function scoreTeam(
-  game: GameData,
-  options: Options,
-  team: Candidate[],
-): number {
+export function scoreTeam(game: GameData, options: Options, team: Candidate[]): number {
   const reports = explain(game, options, team);
   const total = reports.reduce((sum, r) => sum + r.score, 0) / reports.length;
   return (

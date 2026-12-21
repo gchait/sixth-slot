@@ -70,14 +70,11 @@ export interface Candidate {
 
 export function buildCandidates(game: GameData, options: Options): Candidate[] {
   const versionSources = game.sources[options.version];
-  if (!versionSources)
-    throw new Error(`${game.id} has no version ${options.version}`);
+  if (!versionSources) throw new Error(`${game.id} has no version ${options.version}`);
   const sources = Object.fromEntries(
     Object.entries(versionSources).map(([species, list]) => [
       species,
-      list.filter(
-        (s) => s.starter === undefined || s.starter === options.starter,
-      ),
+      list.filter((s) => s.starter === undefined || s.starter === options.starter),
     ]),
   );
   if (!game.starters.includes(options.starter)) {
@@ -119,9 +116,7 @@ export function buildCandidates(game: GameData, options: Options): Candidate[] {
    */
   const retriable = (species: string, battle: number) =>
     lineTo(species).line.some((s) =>
-      (sources[s] ?? []).some(
-        (source) => !source.once && opensAt(source) <= battle,
-      ),
+      (sources[s] ?? []).some((source) => !source.once && opensAt(source) <= battle),
     );
 
   /**
@@ -153,8 +148,7 @@ export function buildCandidates(game: GameData, options: Options): Candidate[] {
         const obtained =
           i === start
             ? (sources[line[i]] ?? []).some((s) => opensAt(s) <= battle)
-            : form === i - 1 &&
-              canEvolve(steps[i - 1], battle, heldSince[i - 1]);
+            : form === i - 1 && canEvolve(steps[i - 1], battle, heldSince[i - 1]);
         if (!obtained) break;
         form = i;
         heldSince[i] = Math.min(heldSince[i], battle);
@@ -196,18 +190,13 @@ export function buildCandidates(game: GameData, options: Options): Candidate[] {
     }
   }
 
-  const otherStarters = new Set(
-    game.starters.filter((s) => s !== options.starter),
-  );
+  const otherStarters = new Set(game.starters.filter((s) => s !== options.starter));
   const candidates: Candidate[] = [];
   for (const species of Object.keys(game.species)) {
     const { line, forms, firstForms } = formsTo(species);
     const family = line[0];
     if (otherStarters.has(family)) continue;
-    if (
-      !options.allowLegendaries &&
-      line.some((s) => game.species[s].legendary)
-    )
+    if (!options.allowLegendaries && line.some((s) => game.species[s].legendary))
       continue;
 
     const last = line.length - 1;
@@ -246,9 +235,7 @@ export function buildCandidates(game: GameData, options: Options): Candidate[] {
           const level = game.battles[move.stage].level;
           return line
             .slice(firstForms[move.stage], form + 1)
-            .some(
-              (s) => (game.species[s].fieldMoves[move.id] ?? Infinity) <= level,
-            );
+            .some((s) => (game.species[s].fieldMoves[move.id] ?? Infinity) <= level);
         })
         .map((move) => move.id),
       sources: line

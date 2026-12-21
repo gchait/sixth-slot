@@ -46,17 +46,14 @@ describe("describeLine", () => {
   const lineOf = (game: GameData, id: string, starter: string) =>
     describeLine(
       game,
-      buildCandidates(
-        game,
-        options({ version: game.versions[0].id, starter }),
-      ).find((c) => c.id === id)!,
+      buildCandidates(game, options({ version: game.versions[0].id, starter })).find(
+        (c) => c.id === id,
+      )!,
     );
 
   test("starts at the first form that can be obtained", async () => {
     const emerald = await loadGame("emerald");
-    expect(lineOf(emerald, "azumarill", "mudkip")).toBe(
-      "Marill → Azumarill (Lv 18)",
-    );
+    expect(lineOf(emerald, "azumarill", "mudkip")).toBe("Marill → Azumarill (Lv 18)");
   });
 
   test("is left out when only the final form can be obtained", async () => {

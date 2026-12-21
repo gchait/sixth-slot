@@ -10,10 +10,7 @@ function ToggleGroup({
   return (
     <ToggleGroupPrimitive.Root
       data-slot="toggle-group"
-      className={cn(
-        "flex w-fit flex-row items-center gap-2 rounded-lg",
-        className,
-      )}
+      className={cn("flex w-fit flex-row items-center gap-2 rounded-lg", className)}
       {...props}
     >
       {children}

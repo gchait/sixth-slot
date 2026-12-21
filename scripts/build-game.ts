@@ -27,8 +27,7 @@ function checkStages(file: GameFile, battleCount: number, errors: string[]) {
     checkStage(`methods.${key}`, stage);
   for (const [key, stage] of Object.entries(file.items))
     checkStage(`items.${key}`, stage);
-  for (const [key, stage] of Object.entries(file.hms))
-    checkStage(`hms.${key}`, stage);
+  for (const [key, stage] of Object.entries(file.hms)) checkStage(`hms.${key}`, stage);
   for (const [key, stage] of Object.entries(file.fieldMoves))
     checkStage(`fieldMoves.${key}`, stage);
   checkStage("moveRelearner", file.moveRelearner);
@@ -43,12 +42,7 @@ export function buildGame(file: GameFile, t: Tables): GameData {
   const typeTable = buildTypes(context);
   const moveCatalog = buildMoves(context, typeTable);
   const speciesCatalog = buildSpecies(context, typeTable, moveCatalog);
-  const evolutions = buildEvolutions(
-    context,
-    typeTable,
-    moveCatalog,
-    speciesCatalog,
-  );
+  const evolutions = buildEvolutions(context, typeTable, moveCatalog, speciesCatalog);
   const starters = file.starters.filter((s) =>
     speciesCatalog.regionalSpecies(s, "starters"),
   );

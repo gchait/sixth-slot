@@ -24,8 +24,7 @@ function Button({
   variant,
   size,
   ...props
-}: React.ComponentProps<"button"> &
-  Required<VariantProps<typeof buttonVariants>>) {
+}: React.ComponentProps<"button"> & Required<VariantProps<typeof buttonVariants>>) {
   return (
     <button
       data-slot="button"

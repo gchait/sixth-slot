@@ -34,8 +34,7 @@ function exhaustive(o: Options, pool: Candidate[], starter: Candidate) {
         new Set(families).size === team.length &&
         new Set(groups).size === groups.length &&
         (!o.uniqueTypes || new Set(types).size === types.length) &&
-        (!o.carryFieldMoves ||
-          game.fieldMoves.every((m) => carried.includes(m.id)))
+        (!o.carryFieldMoves || game.fieldMoves.every((m) => carried.includes(m.id)))
       );
     })
     .map((team) => ({
@@ -96,10 +95,7 @@ describe("search", () => {
   )(
     "finds the same best teams as checking every team ($starter, unique types: $uniqueTypes, field moves: $carryFieldMoves)",
     ({ starter: family, uniqueTypes, carryFieldMoves }) => {
-      const all = buildCandidates(
-        game,
-        options({ starter: family, uniqueTypes }),
-      );
+      const all = buildCandidates(game, options({ starter: family, uniqueTypes }));
       const starter = all.find((c) => c.family === family)!;
       const keep = new Set(pools[family]);
       const pool = all.filter((c) => keep.has(c.id));
@@ -107,27 +103,19 @@ describe("search", () => {
         starter: family,
         uniqueTypes,
         carryFieldMoves,
-        banned: all
-          .filter((c) => c !== starter && !keep.has(c.id))
-          .map((c) => c.id),
+        banned: all.filter((c) => c !== starter && !keep.has(c.id)).map((c) => c.id),
       });
 
       const expected = exhaustive(o, pool, starter).slice(0, 10);
       if (carryFieldMoves && family === "charmander") {
-        const free = exhaustive(
-          { ...o, carryFieldMoves: false },
-          pool,
-          starter,
-        );
+        const free = exhaustive({ ...o, carryFieldMoves: false }, pool, starter);
         expect(free.slice(0, 10).map((t) => t.score)).not.toEqual(
           expected.map((t) => t.score),
         );
       }
       const { teams } = search(game, o, 10);
       expect(teams).toHaveLength(expected.length);
-      teams.forEach((team, i) =>
-        expect(team.score).toBeCloseTo(expected[i].score, 9),
-      );
+      teams.forEach((team, i) => expect(team.score).toBeCloseTo(expected[i].score, 9));
       expect(teams.map((t) => new Set(t.members))).toEqual(
         expected.map((t) => new Set(t.members)),
       );
@@ -163,10 +151,7 @@ describe("search", () => {
       .slice(0, TEAM_SIZE)
       .map((c) => c.id);
     expect(() =>
-      search(
-        game,
-        options({ pinned, uniqueTypes: false, carryFieldMoves: false }),
-      ),
+      search(game, options({ pinned, uniqueTypes: false, carryFieldMoves: false })),
     ).toThrow("Charizard and 6 pinned Pokémon do not fit in a team of 6");
   });
 
@@ -207,18 +192,14 @@ describe("search", () => {
     const o = options({ starter: "squirtle" });
     const { candidates, teams } = search(game, o);
     for (const team of teams) {
-      const members = team.members.map((id) =>
-        candidates.find((c) => c.id === id)!,
-      );
+      const members = team.members.map((id) => candidates.find((c) => c.id === id)!);
       expect(team.score).toBeCloseTo(scoreTeam(game, o, members), 9);
     }
   });
 
   test("scores post-game battles only when asked to", () => {
     const { candidates, teams } = search(game, options());
-    const team = teams[0].members.map((id) =>
-      candidates.find((c) => c.id === id)!,
-    );
+    const team = teams[0].members.map((id) => candidates.find((c) => c.id === id)!);
     const scored = (o: Options) =>
       explain(game, o, team).map((r) => game.battles[r.battle].id);
     const story = scored(options());

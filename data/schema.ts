@@ -3,9 +3,7 @@
 // as JSON Schema for editors.
 import { z } from "zod";
 
-const identifier = z
-  .string()
-  .regex(/^[a-z0-9-]+$/, "use the PokeAPI identifier");
+const identifier = z.string().regex(/^[a-z0-9-]+$/, "use the PokeAPI identifier");
 
 const stage = z
   .int()
@@ -16,9 +14,7 @@ const stage = z
 
 const storyStage = z
   .union([stage, z.literal("postgame")])
-  .describe(
-    "A stage, or postgame when only obtainable in the post-game story.",
-  );
+  .describe("A stage, or postgame when only obtainable in the post-game story.");
 
 const placement = z
   .union([stage, z.literal("postgame"), z.literal("excluded")])
@@ -99,9 +95,7 @@ const battle = z.strictObject({
     ),
   party: party
     .optional()
-    .describe(
-      "The opponent's party; left out when the variants give every one.",
-    ),
+    .describe("The opponent's party; left out when the variants give every one."),
   variants: z
     .array(battleVariant)
     .default([])
@@ -193,9 +187,7 @@ export const gameSchema = z.strictObject({
         place: z
           .string()
           .optional()
-          .describe(
-            "Where the trader is, when PokeAPI's location name is misleading.",
-          ),
+          .describe("Where the trader is, when PokeAPI's location name is misleading."),
       }),
     )
     .default({})
@@ -214,9 +206,7 @@ export const gameSchema = z.strictObject({
   items: z
     .record(identifier, storyStage)
     .default({})
-    .describe(
-      "Evolution items and held items, by when they can first be obtained.",
-    ),
+    .describe("Evolution items and held items, by when they can first be obtained."),
   hms: z
     .record(identifier, storyStage)
     .default({})

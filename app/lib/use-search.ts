@@ -13,10 +13,7 @@ export type SearchOutcome = SearchResponse | { id: string; failed: true };
  * to finish, since the worker answers requests in order, and so is a worker
  * that failed.
  */
-export function useSearch(
-  game: GameData,
-  options: Options,
-): SearchOutcome | null {
+export function useSearch(game: GameData, options: Options): SearchOutcome | null {
   const worker = useRef<Worker | null>(null);
   const sentGame = useRef<GameData | null>(null);
   const pending = useRef(false);

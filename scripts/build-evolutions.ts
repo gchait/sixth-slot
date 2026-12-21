@@ -50,11 +50,7 @@ export function buildEvolutions(
   }
 
   const triggers = identifierById(t.evolution_triggers);
-  const perRow = new Set([
-    "id",
-    "required_pokemon_form_id",
-    "evolved_pokemon_form_id",
-  ]);
+  const perRow = new Set(["id", "required_pokemon_form_id", "evolved_pokemon_form_id"]);
   const evolutionRows = new Map<string, Table>();
   for (const [evolvedId, rows] of groupBy(
     t.pokemon_evolution.filter((row) => {
@@ -132,9 +128,7 @@ export function buildEvolutions(
     )!.identifier;
     const context = `${from} -> ${to}`;
     if (rows.length !== 1) {
-      errors.push(
-        `${context}: ${rows.length} evolution methods apply, expected 1`,
-      );
+      errors.push(`${context}: ${rows.length} evolution methods apply, expected 1`);
       continue;
     }
     const row = rows[0];
@@ -145,11 +139,7 @@ export function buildEvolutions(
       shed.push({ from, to });
       continue;
     }
-    if (
-      trigger !== "level-up" &&
-      trigger !== "use-item" &&
-      trigger !== "trade"
-    ) {
+    if (trigger !== "level-up" && trigger !== "use-item" && trigger !== "trade") {
       errors.push(`${context}: unsupported evolution method ${trigger}`);
       continue;
     }
@@ -176,9 +166,7 @@ export function buildEvolutions(
     }
     if (row.held_item_id) {
       atStage(itemStage(row.held_item_id, context));
-      label.push(
-        `holding ${itemName(itemsById.get(row.held_item_id)!.identifier)}`,
-      );
+      label.push(`holding ${itemName(itemsById.get(row.held_item_id)!.identifier)}`);
     }
     if (row.trade_species_id) {
       const partner = speciesById.get(row.trade_species_id)!.identifier;
@@ -189,9 +177,7 @@ export function buildEvolutions(
       const move = moveRowsById.get(row.known_move_id)!.identifier;
       const level = learnLevel(from, (id) => id === row.known_move_id);
       if (level === undefined)
-        errors.push(
-          `${context} needs ${move}, which it does not learn by level`,
-        );
+        errors.push(`${context} needs ${move}, which it does not learn by level`);
       else requires.level = Math.max(requires.level ?? 0, level);
       label.push(`knowing ${moveNames.get(row.known_move_id) ?? move}`);
     }
@@ -231,9 +217,7 @@ export function buildEvolutions(
           `locations.${place.identifier}`,
         ),
       );
-      label.push(
-        `at ${locationNames.get(row.location_id) ?? place.identifier}`,
-      );
+      label.push(`at ${locationNames.get(row.location_id) ?? place.identifier}`);
     }
     if (row.party_species_id) {
       requires.species = speciesById.get(row.party_species_id)!.identifier;
@@ -246,9 +230,7 @@ export function buildEvolutions(
       if (type === undefined)
         errors.push(`${context}: party type ${row.party_type_id} is missing`);
       else requires.partyType = type;
-      label.push(
-        `with a ${capitalized(types[type ?? 0])} Pokémon in the party`,
-      );
+      label.push(`with a ${capitalized(types[type ?? 0])} Pokémon in the party`);
     }
     if (row.relative_physical_stats) {
       // Which one depends on the Pokémon's Attack and Defense; it counts as random.
@@ -259,9 +241,7 @@ export function buildEvolutions(
     // gender, rain and holding the system upside down.
     if (row.time_of_day)
       label.push(
-        row.time_of_day === "night"
-          ? "at night"
-          : `during the ${row.time_of_day}`,
+        row.time_of_day === "night" ? "at night" : `during the ${row.time_of_day}`,
       );
     if (row.gender_id) label.push(`${genders[row.gender_id]} only`);
     if (row.needs_overworld_rain === "1") label.push("in the rain");
@@ -271,8 +251,7 @@ export function buildEvolutions(
       errors.push(`${context}: level-up evolution without a condition`);
       continue;
     }
-    if (!afterStory)
-      evolutions.push({ from, to, label: label.join(", "), requires });
+    if (!afterStory) evolutions.push({ from, to, label: label.join(", "), requires });
   }
 
   // A Pokémon with several evolutions that read the same evolves into one of
@@ -291,8 +270,7 @@ export function buildEvolutions(
   }
   for (const { from, to } of shed) {
     const sibling = evolutions.find((e) => e.from === from && e.requires.level);
-    if (!sibling)
-      errors.push(`${from} -> ${to}: no level evolution to shed alongside`);
+    if (!sibling) errors.push(`${from} -> ${to}: no level evolution to shed alongside`);
     else
       evolutions.push({
         from,
