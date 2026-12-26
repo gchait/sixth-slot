@@ -11,7 +11,6 @@
     "paths": {
       "~/*": ["./app/*"]
     },
-    "esModuleInterop": true,
     "verbatimModuleSyntax": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
